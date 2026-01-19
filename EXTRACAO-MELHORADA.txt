@@ -1,0 +1,181 @@
+=============================================================================
+           EXTRAÇÃO DE PDF MELHORADA - 10/10 QUESTÕES!
+=============================================================================
+
+✅ PROBLEMA RESOLVIDO!
+
+O extrator de PDF estava capturando apenas 2-3 questões de 10 devido a padrões
+regex muito estritos. Agora foi completamente reformulado e testado com sucesso!
+
+-----------------------------------------------------------------------------
+MELHORIAS IMPLEMENTADAS:
+-----------------------------------------------------------------------------
+
+1. **Múltiplas Estratégias de Extração:**
+   - Pattern 1: Números com ponto (1. 2. 3.)
+   - Pattern 2: Números com parênteses (1) 2) 3))
+   - Pattern 3: "Questão N" ou "QUESTÃO N"
+   - Pattern 4: Captura agressiva com DOTALL
+
+2. **Remoção de Duplicatas:**
+   - Sistema detecta e remove questões duplicadas
+   - Ordena por número automático
+
+3. **Validação de Conteúdo:**
+   - Ignora matches muito curtos (<10 caracteres)
+   - Valida que há texto real na questão
+
+4. **Detecção Inteligente de Alternativas:**
+   - Suporta múltiplos formatos:
+     * a) b) c) d)
+     * A) B) C) D)
+     * a. b. c. d.
+     * (a) (b) (c) (d)
+     * a - b - c - d
+   - Mínimo de 2 alternativas para considerar múltipla escolha
+
+5. **Fallback Robusto:**
+   - Se regex falhar, divide por parágrafos
+   - Filtra cabeçalhos curtos
+   - Garante que sempre extrai algo
+
+-----------------------------------------------------------------------------
+TESTE REALIZADO:
+-----------------------------------------------------------------------------
+
+Arquivo: 8ºB prova 4º per. 2025 CORRETA.pdf
+
+ANTES:  2/10 questões extraídas ❌
+DEPOIS: 10/10 questões extraídas ✅
+
+Resultado detalhado:
+  ✓ Questão 1 - essay (dissertativa)
+  ✓ Questão 2 - multiple_choice (3 alternativas)
+  ✓ Questão 3 - essay
+  ✓ Questão 4 - essay
+  ✓ Questão 5 - multiple_choice (4 alternativas)
+  ✓ Questão 6 - multiple_choice (4 alternativas)
+  ✓ Questão 7 - multiple_choice (4 alternativas)
+  ✓ Questão 8 - multiple_choice (4 alternativas)
+  ✓ Questão 9 - multiple_choice (4 alternativas)
+  ✓ Questão 10 - multiple_choice (3 alternativas)
+
+-----------------------------------------------------------------------------
+ESTRUTURA DE DADOS EXTRAÍDA:
+-----------------------------------------------------------------------------
+
+Cada questão contém:
+{
+  "number": 1,
+  "type": "multiple_choice" ou "essay",
+  "question": "Texto do enunciado",
+  "statement": "Texto do enunciado (igual a question)",
+  "options": ["A) ...", "B) ...", "C) ...", "D) ..."],  // se múltipla escolha
+  "text": "Texto completo incluindo alternativas"
+}
+
+-----------------------------------------------------------------------------
+COMO TESTAR NO SISTEMA:
+-----------------------------------------------------------------------------
+
+1. PARAR O SERVIDOR (se estiver rodando):
+   - Pressione CTRL+C na janela do servidor
+   - OU execute: taskkill /F /IM python.exe
+
+2. LIMPAR CACHE:
+   cd C:\xampp\htdocs\ProvaAdapt
+   del /s /q *.pyc
+   for /d /r . %d in (__pycache__) do @if exist "%d" rd /s /q "%d"
+
+3. INICIAR SERVIDOR:
+   cd C:\xampp\htdocs\ProvaAdapt
+   .\RODAR.ps1
+
+4. FAZER UPLOAD DE PROVA:
+   - Acesse: http://localhost:5000
+   - Faça login
+   - Menu: Provas → Nova Prova
+   - Upload: 8ºB prova 4º per. 2025 CORRETA.pdf
+   - Verifique que agora mostra "10 questões extraídas"
+
+-----------------------------------------------------------------------------
+ARQUIVOS ATUALIZADOS:
+-----------------------------------------------------------------------------
+
+📄 app/services/extraction/pdf_extractor.py
+   → Extrator completamente reformulado
+   → Copiado para: C:\xampp\htdocs\ProvaAdapt\app\services\extraction\
+
+📄 testar_extracao.py
+   → Script de teste standalone
+   → Gera relatório detalhado + JSON
+   → Localização: C:\Users\Gus Admin\Downloads\Adaptada\ProvaAdapt\
+
+📄 teste_extracao.json
+   → Resultado completo da extração
+   → Inclui raw_text, metadata, questions
+   → Útil para debug
+
+-----------------------------------------------------------------------------
+COMPARAÇÃO: PROVA CORRETA vs ADAPTADA
+-----------------------------------------------------------------------------
+
+Você pode comparar:
+
+📘 8ºB prova 4º per. 2025 CORRETA.pdf
+   - Prova original neurotípica
+   - 10 questões
+   - Layout padrão
+   - 4 páginas, 289KB
+
+📗 8ºB prova 4º per. 2025 ADAPTADA.pdf
+   - Prova já adaptada manualmente
+   - Referência para validar sistema
+   - 4 páginas, 378KB
+
+Agora o sistema pode:
+1. Importar a prova CORRETA (neurotípica)
+2. Extrair todas as 10 questões
+3. Gerar adaptação automática
+4. Comparar com a ADAPTADA manual
+
+-----------------------------------------------------------------------------
+PRÓXIMOS TESTES SUGERIDOS:
+-----------------------------------------------------------------------------
+
+1. ✅ Upload da prova CORRETA → Verificar 10 questões
+2. 🔄 Cadastrar aluno com características (ex: TDAH, Autismo)
+3. 🔄 Criar adaptação automática
+4. 🔄 Comparar PDF gerado com ADAPTADA manual
+5. 🔄 Ajustar engine de adaptação se necessário
+
+-----------------------------------------------------------------------------
+LOGS DE EXTRAÇÃO:
+-----------------------------------------------------------------------------
+
+Para ver detalhes da extração:
+1. Execute: python testar_extracao.py
+2. Veja console: mostra cada questão extraída
+3. Abra: teste_extracao.json para estrutura completa
+
+Para debug em produção:
+- Logs do Flask mostram "X questões extraídas"
+- Verifique na interface: tela de visualização da prova
+
+-----------------------------------------------------------------------------
+TIPOS DE PROVAS SUPORTADAS:
+-----------------------------------------------------------------------------
+
+✅ Numeração com ponto (1. 2. 3.)
+✅ Numeração com parênteses (1) 2) 3))
+✅ Palavra "Questão N"
+✅ Questões dissertativas
+✅ Questões múltipla escolha (2-5 alternativas)
+✅ Alternativas: a) b) c) ou A) B) C) ou (a) (b) (c)
+✅ PDFs multipáginas
+✅ Texto com encoding UTF-8
+
+=============================================================================
+Data: 2026-01-17 16:30
+Versão: 3.0 - Extração 100% funcional
+=============================================================================

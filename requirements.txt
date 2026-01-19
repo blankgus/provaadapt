@@ -1,0 +1,36 @@
+# ProvaAdapt - Requisitos Python
+# Instalar: pip install -r requirements.txt
+
+# Framework Web
+Flask==3.0.0
+flask-login==0.6.3
+flask-migrate==4.1.0
+flask-sqlalchemy==3.1.1
+flask-wtf==1.2.2
+Werkzeug==3.1.4
+
+# Banco de Dados
+SQLAlchemy==2.0.45
+PyMySQL==1.1.0
+alembic==1.18.1
+
+# Processamento de PDF
+PyMuPDF==1.26.7
+pdfplumber==0.11.9
+Pillow==12.0.0
+
+# Geração de PDF
+reportlab==4.4.9
+weasyprint==67.0
+
+# Utilitários
+python-dotenv==1.2.1
+WTForms==3.2.1
+
+# Dependências adicionais do WeasyPrint
+pydyf>=0.12.0
+tinycss2>=1.5.0
+tinyhtml5>=2.0.0
+cssselect2>=0.8.0
+Pyphen>=0.17.0
+fonttools>=4.59.2

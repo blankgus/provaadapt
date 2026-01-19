@@ -1,0 +1,124 @@
+========================================
+  ERRO CORRIGIDO! 
+  Siga os passos abaixo
+========================================
+
+O erro de "circular import" foi CORRIGIDO!
+
+Arquivos atualizados:
+✓ app/__init__.py
+✓ app/models/__init__.py  
+✓ init_db.py
+
+========================================
+  INSTALACAO CORRETA - PASSO A PASSO
+========================================
+
+IMPORTANTE: Execute na ORDEM EXATA abaixo!
+
+PASSO 1: INSTALAR DEPENDENCIAS
+-------------------------------
+Navegue até: C:\xampp\htdocs\ProvaAdapt
+Duplo clique em: INSTALAR_COMPLETO.bat
+
+AGUARDE até ver "INSTALACAO CONCLUIDA!"
+(Demora 2-3 minutos)
+
+PASSO 2: INICIAR MYSQL
+-------------------------------
+1. Abra XAMPP Control Panel
+2. Clique "Start" ao lado de MySQL
+3. Aguarde até ficar VERDE
+
+PASSO 3: CRIAR BANCO DE DADOS
+-------------------------------
+1. Abra navegador em: http://localhost/phpmyadmin
+2. Clique em "Novo" (canto superior esquerdo)
+3. Digite: prova_adapt
+4. Escolha agrupamento: utf8mb4_unicode_ci
+5. Clique "Criar"
+
+PASSO 4: INICIALIZAR TABELAS
+-------------------------------
+Duplo clique em: iniciar_banco_v2.bat
+
+Você deve ver:
+  ✓ users
+  ✓ students
+  ✓ exams
+  ✓ adaptations
+  ✓ adaptation_patterns
+  ✓ portage_assessments
+  ✓ aba_sessions
+
+PASSO 5: RODAR O SISTEMA
+-------------------------------
+Duplo clique em: rodar.bat
+
+Acesse: http://localhost:5000
+
+========================================
+  VERIFICAR SE TUDO ESTÁ OK
+========================================
+
+1. MySQL rodando?
+   → XAMPP → MySQL está verde?
+
+2. Dependências instaladas?
+   → Executou INSTALAR_COMPLETO.bat?
+   → Aguardou até o final?
+
+3. Banco criado?
+   → http://localhost/phpmyadmin
+   → Banco "prova_adapt" aparece na lista?
+
+4. Arquivo .env existe?
+   → C:\xampp\htdocs\ProvaAdapt\.env
+   → Se não, será criado pelo INSTALAR_COMPLETO.bat
+
+========================================
+  SOLUCAO DE PROBLEMAS
+========================================
+
+ERRO: "ModuleNotFoundError: No module named 'flask'"
+→ Execute: INSTALAR_COMPLETO.bat
+→ Aguarde instalação completa
+
+ERRO: "Can't connect to MySQL"
+→ XAMPP → Start MySQL
+→ Aguarde ficar verde
+
+ERRO: "Unknown database 'prova_adapt'"
+→ phpMyAdmin → Criar banco prova_adapt
+
+ERRO durante iniciar_banco_v2.bat:
+→ Verifique todos os passos acima
+→ Execute test_mysql.py para testar conexão
+
+========================================
+  TESTE RAPIDO
+========================================
+
+Para testar se MySQL conecta:
+
+cd C:\xampp\htdocs\ProvaAdapt
+venv\Scripts\activate
+python test_mysql.py
+
+Deve mostrar: ✅ CONEXÃO BEM-SUCEDIDA!
+
+========================================
+  PRONTO PARA USAR!
+========================================
+
+Após seguir TODOS os passos acima:
+
+1. Duplo clique: rodar.bat
+2. Acesse: http://localhost:5000
+3. Cadastre-se
+4. Faça login
+5. Comece a adaptar provas!
+
+========================================
+
+Dúvidas? Leia: INSTALACAO_ATUALIZADA.txt

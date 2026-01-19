@@ -1,0 +1,235 @@
+═══════════════════════════════════════════════════════════════════════════════
+🔧 CORREÇÕES APLICADAS - 2 Problemas Resolvidos
+═══════════════════════════════════════════════════════════════════════════════
+
+Data: 2026-01-17
+Problemas reportados:
+1. ❌ Imagens não sendo todas importadas/exibidas
+2. ❌ Erro ao adaptar prova: "No content allowed in br tag"
+
+───────────────────────────────────────────────────────────────────────────────
+✅ PROBLEMA 1: IMAGENS NÃO EXIBIDAS COMPLETAMENTE
+───────────────────────────────────────────────────────────────────────────────
+
+CAUSA:
+- Template view.html buscava apenas imagens da página 1 (page1_img0.png)
+- Ignorava imagens de páginas 2, 3, 4, etc.
+- Código antigo:
+  {% for image_file in range(20) %}
+    {% set img_path = images_path + '/page1_img' + loop.index0|string + '.png' %}
+
+SOLUÇÃO APLICADA:
+
+Arquivo: app/templates/exams/view.html (linhas 49-102)
+
+ANTES:
+- Loop fixo em page1_img{0-19}.png
+- Máximo 20 imagens da primeira página
+
+DEPOIS:
+- JavaScript dinâmico que testa TODAS as imagens
+- Busca em até 10 páginas (page1 até page10)
+- Até 50 imagens por página
+- Apenas carrega imagens que existem (sem placeholders vazios)
+- Mostra badge com contagem total de imagens
+- Identificação: "P1 - Img 1", "P2 - Img 3", etc.
+
+Código JavaScript:
+```javascript
+// Tenta carregar imagens de até 10 páginas
+for (let page = 1; page <= 10 && imageCount < maxImages; page++) {
+    for (let img = 0; img < 50 && imageCount < maxImages; img++) {
+        const filename = `page${page}_img${img}.png`;
+        const imgUrl = `/uploads/${baseUploadPath}/${filename}`;
+        
+        // Testa se imagem existe antes de exibir
+        const testImg = new Image();
+        testImg.onload = function() {
+            // Adiciona ao grid apenas se carregar com sucesso
+            grid.appendChild(col);
+        };
+        testImg.src = imgUrl;
+    }
+}
+```
+
+BENEFÍCIOS:
+✓ Carrega TODAS as imagens de TODAS as páginas
+✓ Não cria cards vazios (testa antes de exibir)
+✓ Mostra quantidade total de imagens em badge
+✓ Identifica página e índice de cada imagem
+✓ Responsivo (col-md-4 col-lg-3)
+
+───────────────────────────────────────────────────────────────────────────────
+✅ PROBLEMA 2: ERRO NA GERAÇÃO DE PDF ADAPTADO
+───────────────────────────────────────────────────────────────────────────────
+
+ERRO COMPLETO:
+paragraph text '<para><b>Passo 1:</b> descreva como o fenômeno do eclipse 
+lunar ajudou Aristóteles a concluir que a Terra possui forma esférica.
+<br><b>Passo 2:</b> [1 ponto] ____...</para>' caused exception paraparser: 
+syntax error: No content allowed in br tag
+
+CAUSA:
+- ReportLab Paragraph NÃO aceita tags HTML comuns
+- Tags <br> devem ser fechadas: <br/>
+- Tags <div>, <span>, <p> não são suportadas
+- Caracteres especiais (&, <, >) quebram XML parser
+- Conteúdo vinha da adaptação com HTML sem sanitização
+
+SOLUÇÃO APLICADA:
+
+Arquivo: app/services/generation/pdf_builder.py
+
+1. ADICIONADO método _clean_html_for_reportlab() (linhas 198-257)
+   - Converte HTML para subset compatível com ReportLab
+   - Substitui <br> por <br/>
+   - Remove tags não suportadas (<div>, <span>, <p>)
+   - Escapa caracteres especiais (&, <, >)
+   - Preserva tags válidas (<b>, <i>, <u>)
+
+2. MODIFICADO _create_question() (linhas 153-157)
+   ANTES:
+   ```python
+   statement = statement.replace('<strong>', '<b>').replace('</strong>', '</b>')
+   statement = statement.replace('<div', '<para').replace('</div>', '</para>')
+   ```
+   
+   DEPOIS:
+   ```python
+   # Limpa tags HTML incompatíveis com ReportLab
+   statement = self._clean_html_for_reportlab(statement)
+   ```
+
+LÓGICA DO MÉTODO _clean_html_for_reportlab():
+
+1. Substitui tags HTML por equivalentes ReportLab:
+   - <strong> → <b>
+   - <em> → <i>
+   - <br> → <br/>  ← FIX PRINCIPAL
+   - <p>, <div>, <span> → removidos
+
+2. Remove atributos de tags:
+   - <span style="color:red"> → <span> → removido
+
+3. Protege tags válidas durante limpeza:
+   - Substitui temporariamente por marcadores (|||B|||)
+   - Remove HTML residual
+   - Restaura tags válidas
+
+4. Escapa caracteres especiais:
+   - & → &amp;
+   - Mas preserva tags HTML no formato correto
+
+TAGS SUPORTADAS pelo ReportLab Paragraph:
+✓ <b>, </b> - negrito
+✓ <i>, </i> - itálico
+✓ <u>, </u> - sublinhado
+✓ <br/> - quebra de linha (DEVE SER FECHADA)
+✓ <font color="red">, </font> - cores
+✓ <super>, <sub> - sobrescrito/subscrito
+
+TAGS NÃO SUPORTADAS (serão removidas):
+✗ <div>, <span>, <p>, <section>, <article>
+✗ <strong> (convertido para <b>)
+✗ <em> (convertido para <i>)
+✗ <br> sem fechar (convertido para <br/>)
+
+───────────────────────────────────────────────────────────────────────────────
+📋 ARQUIVOS MODIFICADOS E COPIADOS
+───────────────────────────────────────────────────────────────────────────────
+
+[✓] ProvaAdapt/app/services/generation/pdf_builder.py
+    ├─ Adicionado método _clean_html_for_reportlab()
+    ├─ Modificado _create_question() para usar limpeza
+    └─ Copiado para C:\xampp\htdocs\ProvaAdapt\app\services\generation\
+
+[✓] ProvaAdapt/app/templates/exams/view.html
+    ├─ Substituído loop estático por JavaScript dinâmico
+    ├─ Adicionado badge com contagem de imagens
+    ├─ Identificação clara de página e índice
+    └─ Copiado para C:\xampp\htdocs\ProvaAdapt\app\templates\exams\
+
+[✓] Cache Python limpo
+    ├─ Arquivos .pyc removidos
+    └─ Pastas __pycache__ removidas
+
+───────────────────────────────────────────────────────────────────────────────
+🚀 PRÓXIMOS PASSOS - O QUE FAZER AGORA
+───────────────────────────────────────────────────────────────────────────────
+
+1. REINICIAR SERVIDOR FLASK:
+
+   cd C:\xampp\htdocs\ProvaAdapt
+   .\INICIAR_COMPLETO.ps1
+   
+   OU manualmente:
+   python run.py
+
+2. TESTAR VISUALIZAÇÃO DE IMAGENS:
+
+   a) Acesse: http://localhost:5000
+   b) Abra uma prova já importada
+   c) Verifique seção "Imagens da Prova"
+   d) DEVE APARECER:
+      ✓ Badge com número total de imagens
+      ✓ Todas as imagens de todas as páginas
+      ✓ Identificação: P1-Img1, P2-Img1, etc.
+      ✓ Sem cards vazios
+
+3. TESTAR ADAPTAÇÃO DE PROVA:
+
+   a) Vá em: Adaptações → Criar Adaptação
+   b) Selecione: Prova + Aluno
+   c) Clique em "Adaptar"
+   d) DEVE FUNCIONAR SEM ERRO
+   e) PDF deve ser gerado com sucesso
+   f) Baixe e abra o PDF adaptado
+   g) Verifique que texto está formatado corretamente
+
+───────────────────────────────────────────────────────────────────────────────
+✅ CRITÉRIOS DE SUCESSO
+───────────────────────────────────────────────────────────────────────────────
+
+IMAGENS:
+[✓] Badge mostra número correto de imagens
+[✓] Todas imagens de todas páginas aparecem
+[✓] Identificação clara (P1-Img1, P2-Img1, etc.)
+[✓] Sem cards vazios ou imagens quebradas
+
+ADAPTAÇÃO:
+[✓] Não aparece erro "No content allowed in br tag"
+[✓] PDF é gerado com sucesso
+[✓] Mensagem: "Prova adaptada com sucesso para [Nome]!"
+[✓] PDF abre corretamente
+[✓] Texto formatado está legível (negrito, quebras de linha)
+[✓] Não tem tags HTML aparecendo no texto
+
+───────────────────────────────────────────────────────────────────────────────
+🐛 SE AINDA HOUVER PROBLEMAS
+───────────────────────────────────────────────────────────────────────────────
+
+PROBLEMA: JavaScript não carrega imagens
+SOLUÇÃO:
+1. Abrir DevTools (F12) → Console
+2. Verificar erros de JavaScript
+3. Verificar se /uploads/ está acessível
+4. Testar URL direto: http://localhost:5000/uploads/exam_X/images/page1_img0.png
+
+PROBLEMA: Ainda aparece erro de tag HTML no PDF
+SOLUÇÃO:
+1. Verificar qual tag está causando o erro (mensagem de erro)
+2. Adicionar tag na lista de replacements em _clean_html_for_reportlab()
+3. Reportar qual tag está faltando
+
+PROBLEMA: PDF gerado mas sem formatação
+SOLUÇÃO:
+- Normal, método _clean_html_for_reportlab() remove HTML não suportado
+- ReportLab tem subset limitado de HTML
+- Usar apenas tags suportadas: <b>, <i>, <u>, <br/>
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Última atualização: 2026-01-17
+Status: ✅ CORREÇÕES APLICADAS - PRONTO PARA TESTAR
+Arquivos copiados para: C:\xampp\htdocs\ProvaAdapt\

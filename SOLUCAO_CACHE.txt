@@ -1,0 +1,94 @@
+========================================
+  SOLUCAO PARA O ERRO DE IMPORT
+========================================
+
+ERRO QUE VOCE ESTA TENDO:
+File "C:\xampp\htdocs\ProvaAdapt\app\__init__.py", line 29
+from app import models
+
+CAUSA:
+Python esta usando CACHE ANTIGO (.pyc files)
+
+SOLUCAO RAPIDA:
+========================================
+
+PASSO 1: Limpar Cache
+----------------------
+Duplo clique em: limpar_cache.bat
+
+Isso vai remover todos os arquivos .pyc
+e pastas __pycache__ que tem codigo antigo.
+
+PASSO 2: Tentar Novamente
+--------------------------
+Duplo clique em: iniciar_banco_v2.bat
+
+Agora deve funcionar!
+
+========================================
+  SE AINDA DER ERRO
+========================================
+
+Execute os passos abaixo NA ORDEM:
+
+1. limpar_cache.bat
+
+2. Copiar arquivos atualizados:
+   (Execute no PowerShell)
+
+cd "C:\Users\Gus Admin\Downloads\Adaptada\ProvaAdapt"
+
+xcopy app\__init__.py "C:\xampp\htdocs\ProvaAdapt\app\" /Y
+xcopy app\models\__init__.py "C:\xampp\htdocs\ProvaAdapt\app\models\" /Y
+xcopy init_db.py "C:\xampp\htdocs\ProvaAdapt\" /Y
+
+3. Limpar cache novamente:
+   limpar_cache.bat
+
+4. Tentar inicializar:
+   iniciar_banco_v2.bat
+
+========================================
+  VERIFICAR ARQUIVOS
+========================================
+
+O arquivo app\__init__.py deve ter na linha 33:
+import app.models.user
+
+E NAO deve ter:
+from app import models
+
+Para verificar:
+notepad C:\xampp\htdocs\ProvaAdapt\app\__init__.py
+
+Procure pela linha 33 e veja se esta:
+import app.models.user
+
+========================================
+  ALTERNATIVA: RECOPIAR TUDO
+========================================
+
+Se nada funcionar, recopie o projeto todo:
+
+cd "C:\Users\Gus Admin\Downloads\Adaptada"
+
+xcopy ProvaAdapt "C:\xampp\htdocs\ProvaAdapt\" /E /I /H /Y
+
+Depois:
+1. limpar_cache.bat
+2. INSTALAR_COMPLETO.bat
+3. Criar banco no phpMyAdmin
+4. iniciar_banco_v2.bat
+
+========================================
+  RESUMO
+========================================
+
+O codigo esta CORRETO!
+O problema e CACHE do Python.
+
+Solucao:
+1. limpar_cache.bat
+2. iniciar_banco_v2.bat
+
+Pronto!

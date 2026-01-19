@@ -1,0 +1,252 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║   ✅ CHECKLIST - SISTEMA DE EXTRAÇÃO COMPLETA DE PDF                         ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+📋 AÇÕES AUTOMATIZADAS (JÁ EXECUTADAS)
+═══════════════════════════════════════════════════════════════════════════════
+
+[✓] 1. Banco de dados MySQL atualizado
+    ├─ [✓] Coluna 'support_text' adicionada (TEXT)
+    ├─ [✓] Coluna 'images_folder' adicionada (VARCHAR 500)
+    └─ [✓] Coluna 'full_extraction' adicionada (JSON)
+
+[✓] 2. Código-fonte atualizado
+    ├─ [✓] app/models/exam.py (3 novas colunas)
+    ├─ [✓] app/controllers/exams.py (usa CompletePDFExtractor)
+    ├─ [✓] app/controllers/main.py (rota /uploads/)
+    ├─ [✓] app/templates/exams/view.html (texto apoio + imagens)
+    └─ [✓] app/services/extraction/complete_pdf_extractor.py (extrator completo)
+
+[✓] 3. Arquivos copiados para XAMPP
+    ├─ [✓] C:\xampp\htdocs\ProvaAdapt\app\models\exam.py
+    ├─ [✓] C:\xampp\htdocs\ProvaAdapt\app\controllers\exams.py
+    ├─ [✓] C:\xampp\htdocs\ProvaAdapt\app\controllers\main.py
+    ├─ [✓] C:\xampp\htdocs\ProvaAdapt\app\templates\exams\view.html
+    └─ [✓] C:\xampp\htdocs\ProvaAdapt\app\services\extraction\complete_pdf_extractor.py
+
+[✓] 4. Cache Python limpo
+    ├─ [✓] Arquivos .pyc removidos
+    └─ [✓] Pastas __pycache__ removidas
+
+[✓] 5. Teste de extração executado
+    ├─ [✓] PDF: 8ºB prova 4º per. 2025 CORRETA.pdf
+    ├─ [✓] Resultado: 4 páginas, 1 imagem, 1366 chars de texto apoio
+    └─ [✓] Status: FUNCIONANDO ✅
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 AÇÕES MANUAIS (VOCÊ PRECISA EXECUTAR)
+═══════════════════════════════════════════════════════════════════════════════
+
+[ ] PASSO 1: Instalar Dependências Python
+    
+    Abra PowerShell/Terminal e execute:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  cd C:\xampp\htdocs\ProvaAdapt                                          │
+    │  pip install PyMuPDF pdfplumber Pillow                                  │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    ⏱️ Tempo estimado: 2-3 minutos
+    
+    Como verificar se funcionou:
+    ✓ Não deve aparecer erros
+    ✓ Deve mostrar "Successfully installed..."
+    ✓ Execute: pip list | Select-String "PyMuPDF"
+      Deve retornar: PyMuPDF 1.x.x
+
+─────────────────────────────────────────────────────────────────────────────
+
+[ ] PASSO 2: Iniciar Servidor Flask
+    
+    OPÇÃO A - Script Automático (RECOMENDADO):
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  cd C:\xampp\htdocs\ProvaAdapt                                          │
+    │  .\INICIAR_COMPLETO.ps1                                                 │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    Este script vai:
+    ✓ Verificar dependências
+    ✓ Limpar cache
+    ✓ Verificar MySQL
+    ✓ Iniciar servidor Flask
+    
+    OPÇÃO B - Manual:
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  cd C:\xampp\htdocs\ProvaAdapt                                          │
+    │  python run.py                                                          │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    Como verificar se funcionou:
+    ✓ Deve aparecer: " * Running on http://127.0.0.1:5000"
+    ✓ Abra navegador: http://localhost:5000
+    ✓ Deve carregar página de login
+
+─────────────────────────────────────────────────────────────────────────────
+
+[ ] PASSO 3: Testar Upload de Prova com Extração Completa
+    
+    3.1. Acesse: http://localhost:5000
+    3.2. Faça login com suas credenciais
+    3.3. Clique em: Provas → Upload de Prova
+    3.4. Preencha o formulário:
+         ┌───────────────────────────────────────────────────────────────────┐
+         │ Título: Prova de Português - 8º Ano B                             │
+         │ Série: 8º Ano                                                     │
+         │ Matéria: Português                                                │
+         │ Tipo: Prova Neurotípica                                           │
+         │ Arquivo: [Escolher] 8ºB prova 4º per. 2025 CORRETA.pdf            │
+         └───────────────────────────────────────────────────────────────────┘
+    3.5. Clique em "Fazer Upload"
+    
+    ⏱️ Tempo de processamento: 10-30 segundos
+    
+    Como verificar se funcionou:
+    ✓ Deve aparecer mensagem verde: "Prova carregada com sucesso! X questões e Y imagens extraídas"
+    ✓ Número de questões deve ser > 0
+    ✓ Número de imagens deve ser > 0
+
+─────────────────────────────────────────────────────────────────────────────
+
+[ ] PASSO 4: Verificar Visualização Completa
+    
+    4.1. Após upload, clique em "Ver Detalhes" da prova
+    4.2. Verifique se aparecem AS 3 SEÇÕES:
+    
+         ┌───────────────────────────────────────────────────────────────────┐
+         │ 📄 INFORMAÇÕES DA PROVA                                           │
+         │    Título, Série, Matéria, etc.                                   │
+         └───────────────────────────────────────────────────────────────────┘
+         
+         ┌───────────────────────────────────────────────────────────────────┐
+         │ 📖 TEXTO DE APOIO                                                 │
+         │    Card azul com texto antes das questões                         │
+         │    Exemplo: "Vasoconstritores..."                                 │
+         └───────────────────────────────────────────────────────────────────┘
+         
+         ┌───────────────────────────────────────────────────────────────────┐
+         │ 🖼️  IMAGENS DA PROVA                                              │
+         │    Grid com miniaturas das imagens extraídas                      │
+         │    Cada imagem em card separado                                   │
+         └───────────────────────────────────────────────────────────────────┘
+         
+         ┌───────────────────────────────────────────────────────────────────┐
+         │ 📝 QUESTÕES EXTRAÍDAS                                             │
+         │    Lista numerada com questões e alternativas                     │
+         └───────────────────────────────────────────────────────────────────┘
+    
+    Como verificar se funcionou:
+    ✓ Seção "Texto de Apoio" deve existir e ter conteúdo
+    ✓ Seção "Imagens da Prova" deve mostrar pelo menos 1 imagem
+    ✓ Imagens devem carregar corretamente (não quebradas)
+    ✓ Questões devem estar listadas com alternativas
+
+─────────────────────────────────────────────────────────────────────────────
+
+[ ] PASSO 5: Verificar Banco de Dados (OPCIONAL)
+    
+    5.1. Acesse: http://localhost/phpmyadmin
+    5.2. Clique no banco: prova_adapt
+    5.3. Clique na tabela: exams
+    5.4. Clique em "Procurar" (Browse)
+    5.5. Localize a última linha (prova recém-importada)
+    5.6. Verifique as colunas:
+    
+         ┌──────────────────┬───────────────────────────────────────────────┐
+         │ Coluna           │ Deve Conter                                   │
+         ├──────────────────┼───────────────────────────────────────────────┤
+         │ support_text     │ Texto longo (1000+ chars)                     │
+         │ images_folder    │ C:\xampp\htdocs\ProvaAdapt\uploads\exam_...   │
+         │ full_extraction  │ JSON com chaves: pages, images, questions     │
+         └──────────────────┴───────────────────────────────────────────────┘
+    
+    Como verificar se funcionou:
+    ✓ support_text não deve estar NULL
+    ✓ images_folder deve ter caminho completo da pasta
+    ✓ full_extraction deve ser JSON válido
+
+═══════════════════════════════════════════════════════════════════════════════
+❌ RESOLUÇÃO DE PROBLEMAS
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEMA: "ModuleNotFoundError: No module named 'fitz'"
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ CAUSA: PyMuPDF não está instalado                                          │
+│ SOLUÇÃO:                                                                    │
+│   cd C:\xampp\htdocs\ProvaAdapt                                             │
+│   pip install PyMuPDF pdfplumber Pillow                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PROBLEMA: Imagens não aparecem na visualização
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ CAUSA 1: Rota /uploads/ não está funcionando                               │
+│ SOLUÇÃO: Verificar se main.py foi copiado corretamente                     │
+│                                                                             │
+│ CAUSA 2: Pasta uploads/ não tem permissões                                 │
+│ SOLUÇÃO: Dar permissões de leitura/escrita                                 │
+│   icacls "C:\xampp\htdocs\ProvaAdapt\uploads" /grant Users:F               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PROBLEMA: Texto de apoio não aparece
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ CAUSA: PDF não tem texto antes da primeira questão                         │
+│ SOLUÇÃO: Normal, nem todos PDFs têm texto de apoio                         │
+│   Se o PDF DEVERIA ter, executar teste:                                    │
+│   python teste_rapido_extracao.py                                          │
+│   Verificar output da seção "TEXTO DE APOIO"                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PROBLEMA: "Access denied for user 'root'@'localhost'"
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ CAUSA: MySQL não está rodando ou credenciais incorretas                    │
+│ SOLUÇÃO:                                                                    │
+│   1. Abrir XAMPP Control Panel                                             │
+│   2. Clicar em "Start" ao lado de MySQL                                    │
+│   3. Aguardar até ficar verde                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PROBLEMA: Servidor Flask não inicia (porta em uso)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ CAUSA: Outro processo usando porta 5000                                    │
+│ SOLUÇÃO:                                                                    │
+│   netstat -ano | Select-String ":5000"                                      │
+│   # Pegar o PID da última coluna                                           │
+│   Stop-Process -Id <PID> -Force                                            │
+│   # Tentar iniciar novamente                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ CRITÉRIOS DE SUCESSO
+═══════════════════════════════════════════════════════════════════════════════
+
+Você saberá que TUDO está funcionando quando:
+
+[✓] Upload de PDF processa sem erros
+[✓] Mensagem mostra "X questões e Y imagens extraídas" com Y > 0
+[✓] Na visualização aparece card azul com "Texto de Apoio"
+[✓] Na visualização aparece grid com imagens do PDF
+[✓] Imagens carregam sem ícone quebrado
+[✓] Questões listadas corretamente com alternativas
+[✓] Banco de dados tem support_text, images_folder e full_extraction preenchidos
+
+═══════════════════════════════════════════════════════════════════════════════
+📞 PRÓXIMAS FASES
+═══════════════════════════════════════════════════════════════════════════════
+
+Após verificar que TUDO acima funciona, podemos implementar:
+
+FASE B: Banco de Questões Reutilizável
+├─ Importar 2700+ questões do ENEM via API
+├─ Interface de busca de questões
+└─ Interface "Montar Prova" com drag-and-drop
+
+FASE C: Geração de PDF Personalizado
+├─ Templates de PDF adaptados
+├─ Aplicar metodologias ABA e Portage
+└─ Gerar PDF final para impressão
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Última atualização: 2026-01-17
+Status: ✅ IMPLEMENTAÇÃO CONCLUÍDA - PRONTO PARA TESTAR

@@ -1,0 +1,76 @@
+========================================
+  PROVAADAPT - INSTALACAO XAMPP
+  INICIO AQUI!
+========================================
+
+📍 Localização: C:\xampp\htdocs\ProvaAdapt
+
+========================================
+  INSTALACAO - 4 PASSOS SIMPLES
+========================================
+
+PASSO 1: INSTALAR DEPENDENCIAS
+   Duplo clique em: INSTALAR_COMPLETO.bat
+   Aguarde 2-3 minutos
+
+PASSO 2: INICIAR MYSQL NO XAMPP
+   1. Abra XAMPP Control Panel
+   2. Clique "Start" em MySQL
+   3. Aguarde ficar VERDE
+
+PASSO 3: CRIAR BANCO DE DADOS
+   1. Abra: http://localhost/phpmyadmin
+   2. Clique "Novo"
+   3. Nome: prova_adapt
+   4. Agrupamento: utf8mb4_unicode_ci
+   5. Clique "Criar"
+
+PASSO 4: INICIALIZAR BANCO
+   Duplo clique em: iniciar_banco_v2.bat
+
+PASSO 5: RODAR SISTEMA
+   Duplo clique em: rodar.bat
+   Acesse: http://localhost:5000
+
+========================================
+  ARQUIVOS IMPORTANTES
+========================================
+
+✅ INSTALAR_COMPLETO.bat  <- Execute 1ª vez
+✅ iniciar_banco_v2.bat   <- Execute 1ª vez
+✅ rodar.bat              <- Execute sempre
+
+📄 INSTALACAO_ATUALIZADA.txt  <- Guia completo
+📄 test_mysql.py               <- Testar MySQL
+
+========================================
+  USO DIARIO (após instalação)
+========================================
+
+1. XAMPP → Start MySQL
+2. Duplo clique: rodar.bat
+3. Acesse: http://localhost:5000
+
+========================================
+  AJUDA
+========================================
+
+Problema? Leia: INSTALACAO_ATUALIZADA.txt
+
+MySQL não conecta?
+  - XAMPP → Start MySQL
+
+Dependências faltando?
+  - Execute: INSTALAR_COMPLETO.bat
+
+Banco não existe?
+  - phpMyAdmin → Criar prova_adapt
+
+========================================
+  PRONTO PARA USAR!
+========================================
+
+Sistema: http://localhost:5000
+Banco:   http://localhost/phpmyadmin
+
+Boa adaptação de provas! 🎓

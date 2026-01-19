@@ -1,0 +1,178 @@
+# GUIA RÁPIDO - ProvaAdapt no XAMPP htdocs
+
+## 📍 Localização do Projeto
+`C:\xampp\htdocs\ProvaAdapt`
+
+---
+
+## ⚙️ INSTALAÇÃO RÁPIDA - 3 PASSOS
+
+### PASSO 1: Instalar Dependências
+
+Clique duas vezes em: **instalar_xampp.bat**
+
+Este script:
+- ✅ Verifica Python
+- ✅ Ativa ambiente virtual
+- ✅ Instala todas as dependências
+- ✅ Cria arquivo .env
+- ✅ Testa conexão MySQL
+
+---
+
+### PASSO 2: Criar Banco de Dados
+
+1. Abra navegador: **http://localhost/phpmyadmin**
+2. Clique em **"Novo"**
+3. Nome: **prova_adapt**
+4. Agrupamento: **utf8mb4_unicode_ci**
+5. Clique em **"Criar"**
+
+Depois, clique duas vezes em: **iniciar_banco.bat**
+
+---
+
+### PASSO 3: Rodar o Sistema
+
+Clique duas vezes em: **rodar.bat**
+
+Acesse: **http://localhost:5000**
+
+---
+
+## 📂 Arquivos de Ajuda Criados
+
+### Scripts Batch (Windows)
+- **instalar_xampp.bat** - Instala tudo automaticamente
+- **iniciar_banco.bat** - Cria tabelas no banco
+- **rodar.bat** - Executa o sistema
+
+### Guias de Instalação
+- **GUIA_INSTALACAO.md** - Guia completo passo a passo
+- **CONFIGURACAO_XAMPP.md** - Detalhes de configuração XAMPP
+- **README.md** - Documentação geral
+
+### Testes
+- **test_mysql.py** - Testa conexão com MySQL do XAMPP
+
+### Configuração
+- **env_xampp.txt** - Configuração para XAMPP (renomear para .env)
+
+---
+
+## 🎯 Fluxo Completo de Uso
+
+### 1ª Vez - Instalação Completa
+```
+1. Duplo clique: instalar_xampp.bat
+2. Criar banco no phpMyAdmin
+3. Duplo clique: iniciar_banco.bat
+4. Duplo clique: rodar.bat
+5. Acessar: http://localhost:5000
+```
+
+### Próximas Vezes - Apenas Rodar
+```
+1. Duplo clique: rodar.bat
+2. Acessar: http://localhost:5000
+```
+
+---
+
+## ⚠️ Requisitos
+
+- ✅ XAMPP instalado (MySQL rodando - luz verde)
+- ✅ Python 3.11+ instalado
+- ✅ Banco `prova_adapt` criado no phpMyAdmin
+
+---
+
+## 🔧 Comandos Manuais (Alternativa)
+
+Se preferir digitar comandos:
+
+```powershell
+# Navegar até a pasta
+cd C:\xampp\htdocs\ProvaAdapt
+
+# Ativar ambiente
+.\venv\Scripts\activate
+
+# Instalar dependências
+pip install -r requirements.txt
+
+# Criar .env
+Rename-Item -Path "env_xampp.txt" -NewName ".env"
+
+# Testar MySQL
+python test_mysql.py
+
+# Iniciar banco (primeira vez)
+$env:FLASK_APP = "wsgi.py"
+flask db init
+flask db migrate -m "Initial"
+flask db upgrade
+
+# Rodar sistema
+python wsgi.py
+```
+
+---
+
+## 📊 Verificar se Está Funcionando
+
+### MySQL
+- XAMPP Control Panel → MySQL (luz verde)
+- http://localhost/phpmyadmin → Banco `prova_adapt` existe
+
+### Python
+```powershell
+python --version
+# Deve mostrar Python 3.11+
+```
+
+### Conexão
+```powershell
+cd C:\xampp\htdocs\ProvaAdapt
+.\venv\Scripts\activate
+python test_mysql.py
+# Deve mostrar: ✅ CONEXÃO BEM-SUCEDIDA!
+```
+
+### Sistema
+- http://localhost:5000 → Página inicial do ProvaAdapt
+
+---
+
+## 🐛 Resolução de Problemas
+
+### MySQL não conecta
+1. Abra XAMPP Control Panel
+2. Clique em "Start" para MySQL
+3. Aguarde ficar verde
+4. Execute novamente
+
+### Python não encontrado
+1. Instale Python: https://www.python.org/downloads/
+2. Marque "Add to PATH" durante instalação
+3. Reinicie o terminal
+
+### Banco não existe
+1. Abra http://localhost/phpmyadmin
+2. Clique em "Novo"
+3. Crie banco: `prova_adapt`
+
+### Porta 5000 ocupada
+Edite `wsgi.py`, linha final:
+```python
+app.run(debug=True, host='0.0.0.0', port=5001)
+```
+
+---
+
+## 🎉 Pronto para Usar!
+
+**Sistema:** http://localhost:5000  
+**Banco:** http://localhost/phpmyadmin  
+
+Cadastre-se → Faça Login → Adapte Provas!

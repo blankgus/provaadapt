@@ -1,0 +1,153 @@
+========================================
+  INSTRUCOES FINAIS - LEIA COM ATENCAO
+========================================
+
+SITUACAO ATUAL:
+- Codigo corrigido ✓
+- Arquivos copiados para C:\xampp\htdocs\ProvaAdapt ✓
+- Dependencias PRECISAM ser instaladas!
+
+========================================
+  PASSO 1: TESTAR AMBIENTE
+========================================
+
+Antes de continuar, teste seu ambiente:
+
+Duplo clique em: testar_ambiente.bat
+
+Este script vai verificar se:
+- Ambiente virtual existe
+- Flask esta instalado
+- SQLAlchemy esta instalado  
+- PyMySQL esta instalado
+- Arquivo .env existe
+
+Se TODOS os testes passarem, prossiga para PASSO 2.
+
+Se ALGUM teste FALHAR:
+→ Execute: INSTALAR_COMPLETO.bat
+→ Aguarde instalacao completa (2-3 min)
+→ Execute testar_ambiente.bat novamente
+
+========================================
+  PASSO 2: INSTALAR DEPENDENCIAS
+========================================
+
+SE testar_ambiente.bat mostrou ERROS:
+
+Duplo clique em: INSTALAR_COMPLETO.bat
+
+Aguarde ate ver:
+"INSTALACAO CONCLUIDA!"
+
+Isso vai:
+✓ Criar ambiente virtual
+✓ Instalar Flask
+✓ Instalar SQLAlchemy
+✓ Instalar PyMySQL
+✓ Instalar todas as outras dependencias
+✓ Criar arquivo .env
+
+========================================
+  PASSO 3: CONFIGURAR MYSQL
+========================================
+
+1. Abra XAMPP Control Panel
+2. Clique "Start" em MySQL
+3. Aguarde ate ficar VERDE
+
+4. Abra navegador: http://localhost/phpmyadmin
+5. Clique "Novo"
+6. Nome do banco: prova_adapt
+7. Agrupamento: utf8mb4_unicode_ci
+8. Clique "Criar"
+
+========================================
+  PASSO 4: CRIAR TABELAS
+========================================
+
+Duplo clique em: iniciar_banco_v2.bat
+
+Voce deve ver:
+✅ BANCO DE DADOS INICIALIZADO COM SUCESSO!
+
+E a lista de 7 tabelas criadas.
+
+SE DER ERRO:
+1. Verifique se MySQL esta verde no XAMPP
+2. Verifique se banco prova_adapt foi criado
+3. Execute: testar_ambiente.bat
+4. Se necessario, execute INSTALAR_COMPLETO.bat
+
+========================================
+  PASSO 5: RODAR SISTEMA
+========================================
+
+Duplo clique em: rodar.bat
+
+Acesse: http://localhost:5000
+
+========================================
+  RESUMO DOS SCRIPTS
+========================================
+
+testar_ambiente.bat
+→ Testa se tudo esta OK
+→ Execute PRIMEIRO!
+
+INSTALAR_COMPLETO.bat
+→ Instala TODAS as dependencias
+→ Execute se testar_ambiente.bat falhar
+
+iniciar_banco_v2.bat
+→ Cria as tabelas no banco
+→ Execute APOS criar banco no phpMyAdmin
+
+rodar.bat
+→ Inicia o sistema
+→ Execute SEMPRE que quiser usar o sistema
+
+========================================
+  ORDEM CORRETA
+========================================
+
+1º testar_ambiente.bat
+   ↓ Se falhar:
+   INSTALAR_COMPLETO.bat
+   
+2º XAMPP → Start MySQL → Criar banco
+
+3º iniciar_banco_v2.bat
+
+4º rodar.bat
+
+========================================
+  SOLUCAO PARA SEU ERRO ATUAL
+========================================
+
+Voce esta tendo erro porque:
+"ModuleNotFoundError: No module named 'flask'"
+
+SOLUCAO:
+Execute: INSTALAR_COMPLETO.bat
+
+Isso vai instalar o Flask e todas as
+dependencias necessarias.
+
+Depois execute: iniciar_banco_v2.bat
+
+========================================
+  IMPORTANTE
+========================================
+
+NAO execute comandos "flask db" manualmente!
+
+Use APENAS os scripts .bat fornecidos:
+- INSTALAR_COMPLETO.bat
+- iniciar_banco_v2.bat
+- rodar.bat
+
+========================================
+
+Duvidas? Execute testar_ambiente.bat
+para diagnosticar o problema!

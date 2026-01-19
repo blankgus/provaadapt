@@ -1,0 +1,208 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                    🎯 PROVAADAPT - CHECKLIST DE TESTE                        ║
+║                                                                              ║
+║                        Status: PRONTO PARA TESTE ✅                          ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📋 PASSO A PASSO - EXECUTE NESTA ORDEM                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FASE 1: PREPARAÇÃO                                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[ ] 1.1 - Clique duplo em: REINICIAR_SERVIDOR_NOVO.bat
+        → Aguarde mensagem "Running on http://127.0.0.1:5000"
+        
+[ ] 1.2 - Abra navegador em modo anônimo (Ctrl+Shift+N)
+        → Isso evita problemas de cache
+
+[ ] 1.3 - Acesse: http://localhost:5000
+        → Deve carregar página inicial do ProvaAdapt
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FASE 2: TESTE DE IMPORTAÇÃO                                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[ ] 2.1 - Clique em "Importar Prova" no menu
+        URL: http://localhost:5000/exams/import
+
+[ ] 2.2 - Selecione um PDF de teste
+        Exemplo: AVALIACAO_FISICA_8_B_FUNDAMENTAL_-_4o_PERIODO.pdf
+
+[ ] 2.3 - Clique em "Importar"
+        ✅ NÃO deve mostrar erro "PermissionError"
+        ✅ NÃO deve travar
+        ✅ Deve mostrar "Prova importada com sucesso!"
+
+[ ] 2.4 - Verifique as questões importadas
+        ✅ Deve listar questões do PDF
+        ✅ Questões com alternativas devem ter as alternativas completas
+        ✅ Questões "Explique..." devem ser tipo "essay"
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FASE 3: TESTE DE ADAPTAÇÃO                                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[ ] 3.1 - Clique em "Adaptar Prova" no menu
+        URL: http://localhost:5000/adaptations/create
+
+[ ] 3.2 - Preencha o formulário:
+        [ ] Selecione a prova importada
+        [ ] Selecione um aluno (ex: Lucas Blank)
+        [ ] Escolha "Adaptação Cognitiva"
+        [ ] Ajuste o nível (1-10)
+
+[ ] 3.3 - Clique em "Gerar Adaptação"
+        ✅ NÃO deve mostrar erro "_create_support_text"
+        ✅ NÃO deve mostrar erro "FileNotFoundError"
+        ✅ Deve mostrar "Adaptação gerada com sucesso!"
+        ✅ Deve redirecionar para página de visualização
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FASE 4: TESTE DE VISUALIZAÇÃO                                               ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[ ] 4.1 - Na página da adaptação gerada
+        ✅ NÃO deve mostrar JSON cru (chaves, colchetes, aspas)
+        ✅ DEVE mostrar PDF dentro de um iframe
+        ✅ PDF deve estar visível e legível
+
+[ ] 4.2 - Verifique elementos da página
+        ✅ Deve ter botão "Baixar PDF"
+        ✅ Deve ter informações do aluno
+        ✅ Deve ter informações da prova original
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FASE 5: TESTE DE CONTEÚDO DO PDF                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[ ] 5.1 - Clique no botão "Baixar PDF"
+        ✅ PDF deve ser baixado
+        ✅ Nome do arquivo deve conter nome do aluno
+
+[ ] 5.2 - Abra o PDF baixado em um leitor de PDF
+
+[ ] 5.3 - Verifique o CABEÇALHO do PDF:
+        ✅ Deve ter "PROVA ADAPTADA"
+        ✅ Deve ter nome do aluno
+        ✅ Deve ter data
+
+[ ] 5.4 - Verifique TEXTO DE APOIO (se prova original tiver):
+        ✅ Deve ter seção "TEXTO DE APOIO"
+        ✅ Texto deve estar completo (não truncado)
+
+[ ] 5.5 - Verifique QUESTÕES DE MÚLTIPLA ESCOLHA:
+        ✅ Alternativas NÃO devem ser "a) Sim, b) Não, c) Talvez"
+        ✅ Alternativas DEVEM ser as extraídas do PDF original
+        ✅ Texto das alternativas deve estar completo
+
+[ ] 5.6 - Verifique QUESTÕES DISSERTATIVAS:
+        ✅ Questões com "Explique..." devem PERMANECER dissertativas
+        ✅ Questões com "Descreva..." devem PERMANECER dissertativas
+        ✅ Questões com linhas de resposta (______) devem permanecer
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FASE 6: VERIFICAÇÃO DO CONSOLE                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[ ] 6.1 - Volte ao terminal onde o Flask está rodando
+
+[ ] 6.2 - Verifique o console:
+        ✅ NÃO deve ter mensagens de erro (Traceback)
+        ✅ NÃO deve ter "RecursionError"
+        ✅ NÃO deve ter "PermissionError"
+        ✅ NÃO deve ter "AttributeError"
+        
+[ ] 6.3 - Logs normais são OK:
+        ✅ "GET /exams/import HTTP/1.1" 200
+        ✅ "POST /adaptations/create HTTP/1.1" 302
+        ✅ "GET /adaptations/view/<id> HTTP/1.1" 200
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🎉 RESULTADO ESPERADO                                                       ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Se TODOS os checkboxes acima foram marcados ✅:
+
+    🎊 PARABÉNS! Sistema ProvaAdapt está funcionando perfeitamente!
+    
+    Você pode agora:
+    ✓ Importar provas reais
+    ✓ Adaptar para diferentes alunos
+    ✓ Gerar PDFs personalizados
+    ✓ Usar o sistema em produção
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ⚠️ SE ALGO FALHOU                                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Em qual FASE falhou? _____
+
+Qual foi o erro? (cole o traceback completo do console Flask)
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Qual era a mensagem no navegador?
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📊 INFORMAÇÕES TÉCNICAS                                                     ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Python: 3.12.10
+Pasta uploads: 2 arquivos encontrados
+Status das correções: ✅ TODAS APLICADAS
+
+Correções implementadas:
+  1. ✅ Alternativas corretas (regex multi-linha)
+  2. ✅ Questões dissertativas preservadas
+  3. ✅ Visualização em PDF (não JSON)
+  4. ✅ Texto de apoio incluído
+  5. ✅ PermissionError corrigido
+  6. ✅ Caminho correto do PDF
+
+Verificação técnica:
+  ✓ PDFBuilder._create_support_text() existe
+  ✓ BaseAdapter._convert_to_objective() melhorado
+  ✓ CompletePDFExtractor sem recursão infinita
+  ✓ Todos os imports funcionando
+
+Data: 18/01/2025
+Hora: 00:50
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 💡 DICAS IMPORTANTES                                                        ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+1. Sempre use modo anônimo (Ctrl+Shift+N) ao testar após mudanças no código
+2. Se o servidor não responder, reinicie usando REINICIAR_SERVIDOR_NOVO.bat
+3. PDFs gerados ficam em: uploads/
+4. Logs do Flask mostram detalhes de cada requisição
+5. Se a importação falhar, verifique se o PDF não está aberto em outro programa
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                    Pronto para iniciar os testes! 🚀
+                    
+═══════════════════════════════════════════════════════════════════════════════

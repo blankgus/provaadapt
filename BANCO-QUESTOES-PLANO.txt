@@ -1,0 +1,354 @@
+=============================================================================
+        SOLUÇÕES PARA IMPORTAÇÃO COMPLETA DE PROVAS + BANCO DE QUESTÕES
+=============================================================================
+
+## PROBLEMA IDENTIFICADO
+
+O sistema atual só extrai questões numeradas, mas perde:
+✗ Textos de apoio (como "Vasoconstritores")
+✗ Imagens (gráficos, diagramas, figuras)
+✗ Tabelas e elementos visuais
+✗ Contexto entre questões
+
+=============================================================================
+SOLUÇÃO 1: EXTRAÇÃO COMPLETA DE PDF (Implementada)
+=============================================================================
+
+### Novo Extrator: CompletePDFExtractor
+
+Arquivo: app/services/extraction/complete_pdf_extractor.py
+
+**O que extrai:**
+✅ TODO o texto do PDF (incluindo textos de apoio)
+✅ TODAS as imagens (com posição e formato)
+✅ Layout e estrutura (blocos de texto)
+✅ Metadados completos
+
+**Estrutura de dados extraída:**
+{
+  "type": "complete_extraction",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "Nome:____ Turma 8ºB...",  // Texto COMPLETO
+      "images": [                            // TODAS as imagens
+        {
+          "index": 0,
+          "format": "png",
+          "data_base64": "iVBOR...",         // Imagem em base64
+          "position": {"x0": 100, "y0": 200},
+          "size_bytes": 45678
+        }
+      ],
+      "blocks": [...]                        // Layout estruturado
+    }
+  ],
+  "images": [...],                           // Todas imagens de todas páginas
+  "questions": [...],                        // Questões parseadas
+  "full_text": "Texto completo...",          // Todo texto junto
+  "support_text": "Vasoconstritores..."     // Texto ANTES da 1ª questão
+}
+
+**Como usar:**
+```python
+from app.services.extraction.complete_pdf_extractor import CompletePDFExtractor
+
+extractor = CompletePDFExtractor('prova.pdf')
+data = extractor.extract_full()
+
+# Salvar imagens em pasta
+extractor.save_images_to_folder('uploads/prova_123/images/')
+```
+
+**Vantagens:**
+✅ Preserva TODO o conteúdo original
+✅ Imagens ficam associadas às páginas
+✅ Texto de apoio identificado automaticamente
+✅ Pode recriar PDF idêntico depois
+
+=============================================================================
+SOLUÇÃO 2: BANCO DE QUESTÕES PÚBLICAS (APIs Encontradas)
+=============================================================================
+
+### 2.1 API ENEM (RECOMENDADA)
+
+**URL:** https://enem.dev/
+**Dados:** 2700+ questões do ENEM (2009-2023)
+**Formato:** JSON via API REST
+**Custo:** GRATUITO
+
+**Exemplo de uso:**
+```bash
+# Listar todas questões
+GET https://enem.dev/api/questions
+
+# Buscar por ano
+GET https://enem.dev/api/questions?year=2023
+
+# Buscar por disciplina
+GET https://enem.dev/api/questions?subject=matematica
+```
+
+**Estrutura JSON:**
+```json
+{
+  "id": 12345,
+  "year": 2023,
+  "subject": "Português",
+  "statement": "Leia o texto abaixo...",
+  "options": [
+    {"letter": "A", "text": "..."},
+    {"letter": "B", "text": "..."}
+  ],
+  "answer": "C",
+  "support_text": "Texto de apoio completo...",
+  "images": ["https://..."]
+}
+```
+
+### 2.2 Banco Internacional de Objetos Educacionais
+
+**URL:** http://objetoseducacionais2.mec.gov.br/
+**Dados:** Repositório do MEC com milhares de recursos
+**Formato:** Download manual, mas estruturado
+**Custo:** GRATUITO
+
+**Conteúdo:**
+- Questões por disciplina e série
+- Vídeos educacionais
+- Simulações interativas
+- Áudios e textos
+
+### 2.3 INEP Dados Abertos (OFICIAL)
+
+**URL:** https://github.com/inepdadosabertos/api
+**Dados:** Censo Escolar, SAEB, ENEM, IDEB
+**Formato:** API REST (em desenvolvimento)
+**Custo:** GRATUITO (dados oficiais do governo)
+
+**Dados disponíveis:**
+- Questões do SAEB
+- Dados das escolas
+- Indicadores educacionais
+- Microdados do ENEM
+
+### 2.4 QConcursos (Scraping ou Parceria)
+
+**URL:** https://www.qconcursos.com/
+**Dados:** 2.515+ questões de pedagogia
+**Formato:** HTML (requer scraping)
+**Custo:** GRATUITO com limitações
+
+=============================================================================
+SOLUÇÃO 3: MODELO DE DADOS - BANCO DE QUESTÕES
+=============================================================================
+
+### Estrutura de tabelas para banco de questões reutilizável:
+
+```sql
+CREATE TABLE question_bank (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    source VARCHAR(100),              -- 'enem', 'saeb', 'manual', 'pdf'
+    external_id VARCHAR(100),         -- ID da fonte externa
+    year INT,
+    subject VARCHAR(100),             -- Disciplina
+    grade VARCHAR(50),                -- Série
+    difficulty VARCHAR(20),           -- 'easy', 'medium', 'hard'
+    
+    -- Conteúdo
+    statement TEXT NOT NULL,          -- Enunciado
+    support_text TEXT,                -- Texto de apoio (IMPORTANTE!)
+    type ENUM('multiple_choice', 'essay', 'true_false'),
+    
+    -- Metadados
+    tags JSON,                        -- ['interpretação', 'gramática']
+    habilidades JSON,                 -- Habilidades BNCC
+    
+    created_at DATETIME DEFAULT NOW()
+);
+
+CREATE TABLE question_options (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    question_id INT,
+    letter CHAR(1),                   -- A, B, C, D, E
+    text TEXT,
+    is_correct BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (question_id) REFERENCES question_bank(id)
+);
+
+CREATE TABLE question_images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    question_id INT,
+    image_path VARCHAR(500),
+    image_base64 LONGTEXT,            -- Alternativa: armazenar base64
+    position JSON,                     -- {"page": 1, "x": 100, "y": 200}
+    description TEXT,                  -- Alt text para acessibilidade
+    FOREIGN KEY (question_id) REFERENCES question_bank(id)
+);
+
+CREATE TABLE custom_exams (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255),
+    created_by INT,
+    created_at DATETIME,
+    FOREIGN KEY (created_by) REFERENCES users(id)
+);
+
+CREATE TABLE exam_questions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    exam_id INT,
+    question_id INT,
+    order_num INT,                     -- Ordem na prova
+    FOREIGN KEY (exam_id) REFERENCES custom_exams(id),
+    FOREIGN KEY (question_id) REFERENCES question_bank(id)
+);
+```
+
+=============================================================================
+SOLUÇÃO 4: SCRIPT DE IMPORTAÇÃO DA API ENEM
+=============================================================================
+
+Arquivo: scripts/import_enem_questions.py
+
+```python
+import requests
+import json
+from app import create_app, db
+from app.models.question_bank import QuestionBank, QuestionOption, QuestionImage
+
+def import_from_enem_api(year=None, subject=None):
+    """Importa questões da API ENEM"""
+    
+    url = "https://enem.dev/api/questions"
+    params = {}
+    
+    if year:
+        params['year'] = year
+    if subject:
+        params['subject'] = subject
+    
+    print(f"Importando questões do ENEM...")
+    response = requests.get(url, params=params)
+    
+    if response.status_code == 200:
+        questions = response.json()
+        
+        for q in questions:
+            # Cria questão no banco
+            question = QuestionBank(
+                source='enem',
+                external_id=q.get('id'),
+                year=q.get('year'),
+                subject=q.get('subject'),
+                statement=q.get('statement'),
+                support_text=q.get('support_text'),
+                type='multiple_choice',
+                tags=q.get('tags', []),
+                difficulty='medium'
+            )
+            db.session.add(question)
+            db.session.flush()  # Para pegar o ID
+            
+            # Adiciona alternativas
+            for opt in q.get('options', []):
+                option = QuestionOption(
+                    question_id=question.id,
+                    letter=opt['letter'],
+                    text=opt['text'],
+                    is_correct=(opt['letter'] == q.get('answer'))
+                )
+                db.session.add(option)
+            
+            # Adiciona imagens se houver
+            for img_url in q.get('images', []):
+                image = QuestionImage(
+                    question_id=question.id,
+                    image_path=img_url,
+                    description=f"Imagem da questão {question.id}"
+                )
+                db.session.add(image)
+        
+        db.session.commit()
+        print(f"✅ {len(questions)} questões importadas com sucesso!")
+    else:
+        print(f"❌ Erro ao importar: {response.status_code}")
+
+if __name__ == '__main__':
+    app = create_app()
+    with app.app_context():
+        # Importa todas questões de 2023
+        import_from_enem_api(year=2023)
+        
+        # Ou importa apenas Português
+        # import_from_enem_api(subject='Português')
+```
+
+=============================================================================
+SOLUÇÃO 5: INTERFACE PARA CRIAR PROVAS DO BANCO
+=============================================================================
+
+### Nova funcionalidade no sistema:
+
+**Menu: "Banco de Questões"**
+
+1. **Buscar Questões:**
+   - Filtro por: disciplina, série, ano, dificuldade, tags
+   - Visualizar questão completa (texto de apoio + imagens)
+   - Adicionar à prova personalizada
+
+2. **Criar Prova Personalizada:**
+   - Arrastar e soltar questões
+   - Reordenar questões
+   - Adicionar/remover
+   - Pré-visualizar prova
+   - Gerar PDF da prova montada
+
+3. **Importar de APIs:**
+   - Botão "Importar do ENEM"
+   - Botão "Importar do SAEB"
+   - Progresso de importação
+
+=============================================================================
+RECOMENDAÇÃO DE IMPLEMENTAÇÃO (ORDEM)
+=============================================================================
+
+**FASE 1 (Imediato):**
+1. ✅ Implementar CompletePDFExtractor
+2. ✅ Atualizar upload para usar extrator completo
+3. ✅ Salvar imagens em pasta separada
+4. ✅ Modificar visualização para mostrar texto de apoio
+
+**FASE 2 (Curto prazo):**
+1. Criar tabelas do banco de questões
+2. Implementar script de importação API ENEM
+3. Importar ~2700 questões do ENEM
+4. Criar interface de busca de questões
+
+**FASE 3 (Médio prazo):**
+1. Criar interface "Montar Prova"
+2. Arrastar/soltar questões
+3. Gerar PDF da prova personalizada
+4. Sistema de tags e filtros avançados
+
+**FASE 4 (Longo prazo):**
+1. Integrar com outras APIs (SAEB, INEP)
+2. OCR para digitalizar provas antigas
+3. IA para categorizar questões automaticamente
+4. Compartilhamento de provas entre professores
+
+=============================================================================
+PRÓXIMOS PASSOS IMEDIATOS
+=============================================================================
+
+1. Você quer que eu implemente o CompletePDFExtractor agora?
+   - Vai extrair TUDO do PDF (texto + imagens)
+
+2. Criar script para importar questões do ENEM?
+   - 2700+ questões prontas para usar
+
+3. Criar banco de questões reutilizável?
+   - Permite montar provas personalizadas
+
+4. Todas as opções acima?
+
+=============================================================================

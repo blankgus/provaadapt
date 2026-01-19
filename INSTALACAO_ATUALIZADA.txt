@@ -1,0 +1,191 @@
+# GUIA DE INSTALAÇÃO ATUALIZADO - ProvaAdapt no XAMPP
+
+## ⚠️ IMPORTANTE: Ordem de Instalação Correta
+
+Siga EXATAMENTE esta ordem:
+
+---
+
+## 📍 **PASSO 1: Instalar Dependências**
+
+Navegue até: `C:\xampp\htdocs\ProvaAdapt`
+
+Duplo clique em: **`INSTALAR_COMPLETO.bat`**
+
+Este script irá:
+- ✅ Verificar Python
+- ✅ Criar ambiente virtual
+- ✅ Instalar TODAS as dependências necessárias
+- ✅ Criar arquivo .env
+
+**Aguarde 2-3 minutos** para instalação completa.
+
+---
+
+## 📍 **PASSO 2: Configurar MySQL**
+
+### 2.1 Iniciar MySQL no XAMPP
+1. Abra **XAMPP Control Panel**
+2. Clique em **"Start"** ao lado de **MySQL**
+3. Aguarde até ficar **VERDE**
+
+### 2.2 Criar Banco de Dados
+1. Abra navegador: **http://localhost/phpmyadmin**
+2. Clique em **"Novo"** (ou "New")
+3. Preencha:
+   - **Nome do banco:** `prova_adapt`
+   - **Agrupamento:** `utf8mb4_unicode_ci`
+4. Clique em **"Criar"**
+
+---
+
+## 📍 **PASSO 3: Inicializar Banco de Dados**
+
+Duplo clique em: **`iniciar_banco_v2.bat`**
+
+Este script irá:
+- ✅ Criar tabelas no banco de dados
+- ✅ Configurar estrutura completa
+
+---
+
+## 📍 **PASSO 4: Rodar o Sistema**
+
+Duplo clique em: **`rodar.bat`**
+
+Acesse: **http://localhost:5000**
+
+---
+
+## 📂 **Arquivos Disponíveis em C:\xampp\htdocs\ProvaAdapt**
+
+### Scripts de Instalação (.bat)
+1. **INSTALAR_COMPLETO.bat** ← Execute PRIMEIRO (instala tudo)
+2. **iniciar_banco_v2.bat** ← Execute SEGUNDO (cria tabelas)
+3. **rodar.bat** ← Execute SEMPRE (inicia sistema)
+
+### Scripts Antigos (NÃO use mais)
+- ~~instalar_xampp.bat~~ (substituído por INSTALAR_COMPLETO.bat)
+- ~~iniciar_banco.bat~~ (substituído por iniciar_banco_v2.bat)
+
+### Arquivos de Teste
+- **test_mysql.py** - Testa conexão com MySQL
+- **init_db.py** - Inicializa banco (usado por iniciar_banco_v2.bat)
+
+### Configuração
+- **env_xampp.txt** - Template de configuração
+- **.env** - Configuração ativa (criada automaticamente)
+
+---
+
+## ✅ **Checklist Completo**
+
+Execute nesta ordem:
+
+- [ ] **1.** Executar `INSTALAR_COMPLETO.bat`
+  - Aguardar instalação completa (2-3 min)
+  
+- [ ] **2.** Abrir XAMPP Control Panel
+  - Iniciar MySQL (luz verde)
+  
+- [ ] **3.** Criar banco de dados
+  - Acessar http://localhost/phpmyadmin
+  - Criar banco: `prova_adapt`
+  
+- [ ] **4.** Executar `iniciar_banco_v2.bat`
+  - Criar tabelas
+  
+- [ ] **5.** Executar `rodar.bat`
+  - Iniciar sistema
+  
+- [ ] **6.** Acessar http://localhost:5000
+  - Criar conta e usar!
+
+---
+
+## 🔧 **Solução de Problemas**
+
+### Erro: "ModuleNotFoundError: No module named 'flask'"
+
+**Causa:** Dependências não foram instaladas
+
+**Solução:**
+```powershell
+cd C:\xampp\htdocs\ProvaAdapt
+.\venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+OU simplesmente execute: **INSTALAR_COMPLETO.bat**
+
+---
+
+### Erro: "Can't connect to MySQL server"
+
+**Causa:** MySQL não está rodando
+
+**Solução:**
+1. Abra XAMPP Control Panel
+2. Clique em "Start" para MySQL
+3. Aguarde ficar verde
+
+---
+
+### Erro: "Unknown database 'prova_adapt'"
+
+**Causa:** Banco não foi criado
+
+**Solução:**
+1. Acesse http://localhost/phpmyadmin
+2. Clique em "Novo"
+3. Nome: `prova_adapt`
+4. Agrupamento: `utf8mb4_unicode_ci`
+5. Clique em "Criar"
+
+---
+
+### Erro ao executar flask db init
+
+**NÃO USE** comandos `flask db` manualmente!
+
+**Use:** `iniciar_banco_v2.bat` que faz tudo automaticamente.
+
+---
+
+## 🎯 **Uso Diário (Após Instalação)**
+
+Depois de instalado, você só precisa:
+
+1. Abrir XAMPP → Start MySQL
+2. Duplo clique em `rodar.bat`
+3. Acessar http://localhost:5000
+
+---
+
+## 📞 **Ajuda Rápida**
+
+### Testar Conexão MySQL
+```powershell
+cd C:\xampp\htdocs\ProvaAdapt
+.\venv\Scripts\activate
+python test_mysql.py
+```
+
+### Ver Tabelas Criadas
+1. Acesse http://localhost/phpmyadmin
+2. Clique em banco `prova_adapt`
+3. Veja as 7 tabelas criadas
+
+### Resetar Tudo (CUIDADO: Apaga dados)
+1. No phpMyAdmin, delete banco `prova_adapt`
+2. Crie novamente
+3. Execute `iniciar_banco_v2.bat`
+
+---
+
+## 🎉 **Sistema Pronto!**
+
+**URL:** http://localhost:5000  
+**Banco:** http://localhost/phpmyadmin  
+
+Cadastre-se, faça login e comece a adaptar provas!

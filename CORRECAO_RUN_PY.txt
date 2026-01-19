@@ -1,0 +1,190 @@
+═══════════════════════════════════════════════════════════════════════════════
+🔧 CORREÇÃO: Arquivo run.py Faltando
+═══════════════════════════════════════════════════════════════════════════════
+
+Data: 2026-01-17
+Erro: "can't open file 'C:\\xampp\\htdocs\\ProvaAdapt\\run.py': No such file"
+
+───────────────────────────────────────────────────────────────────────────────
+❌ PROBLEMA
+───────────────────────────────────────────────────────────────────────────────
+
+O arquivo run.py (ponto de entrada principal do Flask) não existia em:
+C:\xampp\htdocs\ProvaAdapt\run.py
+
+Isso causava erro ao tentar iniciar o servidor com:
+.\INICIAR_COMPLETO.ps1
+
+───────────────────────────────────────────────────────────────────────────────
+✅ SOLUÇÃO APLICADA
+───────────────────────────────────────────────────────────────────────────────
+
+1. CRIADO: ProvaAdapt/run.py
+
+Conteúdo:
+```python
+from app import create_app, db, init_models
+import os
+
+# Cria aplicação Flask
+app = create_app()
+
+# Importa models dentro do app context
+with app.app_context():
+    init_models()
+    
+    # Cria tabelas se não existirem
+    db.create_all()
+    print("✓ Banco de dados inicializado")
+
+if __name__ == '__main__':
+    print("=" * 80)
+    print("PROVAADAPT - Sistema de Adaptação de Provas")
+    print("=" * 80)
+    print(f"Ambiente: {os.getenv('FLASK_ENV', 'development')}")
+    print(f"Banco de dados: MySQL")
+    print(f"URL: http://localhost:5000")
+    print("=" * 80)
+    
+    # Inicia servidor
+    app.run(
+        host='0.0.0.0',
+        port=5000,
+        debug=True
+    )
+```
+
+2. ATUALIZADO: INICIAR_COMPLETO.ps1
+
+Agora o script:
+- Verifica se run.py existe
+- Se NÃO existir, CRIA automaticamente
+- Muda para pasta correta automaticamente
+- Melhor tratamento de erros
+- Mensagens mais claras
+
+Melhorias:
+✓ Auto-detecção da pasta correta
+✓ Auto-criação do run.py se necessário
+✓ Verificação de Python instalado
+✓ Melhor parsing do PID para parar processos na porta 5000
+
+───────────────────────────────────────────────────────────────────────────────
+📋 ARQUIVOS CRIADOS/ATUALIZADOS
+───────────────────────────────────────────────────────────────────────────────
+
+[✓] ProvaAdapt/run.py - CRIADO
+    └─ Copiado para C:\xampp\htdocs\ProvaAdapt\run.py
+
+[✓] ProvaAdapt/INICIAR_COMPLETO.ps1 - ATUALIZADO
+    ├─ Verifica e cria run.py automaticamente
+    ├─ Auto-navega para pasta correta
+    └─ Copiado para C:\xampp\htdocs\ProvaAdapt\INICIAR_COMPLETO.ps1
+
+───────────────────────────────────────────────────────────────────────────────
+🚀 COMO USAR AGORA
+───────────────────────────────────────────────────────────────────────────────
+
+OPÇÃO 1 - Script Automático (RECOMENDADO):
+
+   cd C:\xampp\htdocs\ProvaAdapt
+   .\INICIAR_COMPLETO.ps1
+
+   O script irá:
+   1. Verificar se está na pasta correta (muda automaticamente se necessário)
+   2. Criar run.py se não existir
+   3. Verificar/instalar dependências Python
+   4. Limpar cache Python
+   5. Verificar MySQL
+   6. Verificar/atualizar banco de dados
+   7. Liberar porta 5000 se em uso
+   8. Iniciar servidor Flask
+
+OPÇÃO 2 - Manualmente:
+
+   cd C:\xampp\htdocs\ProvaAdapt
+   python run.py
+
+───────────────────────────────────────────────────────────────────────────────
+✅ O QUE ESPERAR
+───────────────────────────────────────────────────────────────────────────────
+
+Ao executar o script, você verá:
+
+================================================================================
+  PROVAADAPT - INICIALIZACAO COMPLETA
+================================================================================
+
+Pasta atual: C:\xampp\htdocs\ProvaAdapt
+
+1. Verificando dependencias Python...
+   [x] Python instalado: Python 3.12.10
+   [x] PyMuPDF - OK
+   [x] pdfplumber - OK
+   [x] Pillow - OK
+   [x] flask - OK
+   [x] flask-login - OK
+   [x] pymysql - OK
+   [x] sqlalchemy - OK
+
+2. Todas dependencias ja estao instaladas!
+
+3. Limpando cache Python...
+   [x] Cache limpo
+
+4. Verificando MySQL...
+   [x] MySQL rodando (PID: 11020)
+
+5. Verificando estrutura do banco...
+   [x] Banco atualizado com novas colunas
+
+6. Verificando porta 5000...
+   [x] Porta 5000 disponivel
+
+7. Verificando arquivo run.py...
+   [x] run.py encontrado
+
+================================================================================
+  INICIANDO SERVIDOR FLASK
+================================================================================
+
+Servidor iniciando em: http://localhost:5000
+Para parar: Pressione CTRL+C
+
+================================================================================
+PROVAADAPT - Sistema de Adaptação de Provas
+================================================================================
+Ambiente: development
+Banco de dados: MySQL
+URL: http://localhost:5000
+================================================================================
+
+✓ Banco de dados inicializado
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in production deployment.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.x.x:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+
+───────────────────────────────────────────────────────────────────────────────
+🎯 PRÓXIMO PASSO
+───────────────────────────────────────────────────────────────────────────────
+
+Agora execute:
+
+   cd C:\xampp\htdocs\ProvaAdapt
+   .\INICIAR_COMPLETO.ps1
+
+Depois acesse no navegador:
+   http://localhost:5000
+
+E teste:
+✓ Upload de prova com extração completa
+✓ Visualização de todas as imagens
+✓ Adaptação de prova sem erro de tag HTML
+
+═══════════════════════════════════════════════════════════════════════════════
